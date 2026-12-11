@@ -19,7 +19,7 @@ Source files live under `public/` (`index.html`, `get-started/index.html`, `deve
 
 ## Backlog
 
-- [`TODO.md`](TODO.md) — SEO and content follow-ups (repo only; not deployed)
+- [`TODO-shelf-oak-chow.md`](TODO-shelf-oak-chow.md) — SEO and content follow-ups (repo only; not deployed)
 
 ## Funnel attribution (cookieless)
 
