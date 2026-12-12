@@ -1,50 +1,14 @@
-# SEO follow-ups (repo only — not deployed)
+# Outstanding work → atelier
 
-This file lives at the repo root and is **not** copied to GitHub Pages, so visitors never see it.
+**Authoritative backlog:** atelier piece [`shelf-oak-chow`](https://atelier.dihola.io:8787/v1/pieces/shelf-oak-chow)
 
-## Done in code
+This on-disk file is a **pointer only**. Do not edit outstanding work here — atelier is the source of truth
+([prefer-atelier-for-outstanding-work](https://github.com/discernible-io/docs/blob/main/docs/decisions/prefer-atelier-for-outstanding-work.md), 2026-12-12).
 
-- [x] `public/robots.txt` + `public/sitemap.xml`
-- [x] Deploy workflow copies robots/sitemap
-- [x] Canonical `<link>` on index, developers, get-started
-- [x] JSON-LD (`SoftwareApplication` / `WebPage` + Organization)
-- [x] Tightened title + meta description (home)
-- [x] One `<h1>` per page (home, developers, get-started)
-- [x] Clean paths (`/developers/`, `/get-started/`) via folder `index.html` + redirect from `*.html`
-- [x] Sitemap, canonicals, og:url, and internal links use clean `/developers/` and `/get-started/`
-- [x] Host Lemuel hero image on `www.discernible.io` (`public/lemuel.png`)
-- [x] Load jQuery + Mailchimp only near the newsletter (IntersectionObserver / focus)
-- [x] FAQ section + `FAQPage` schema on developers
-- [x] `og-image.png` is a clear 1200×630 product/brand graphic (`npm run generate-og-image`)
-- [x] Apex `https://discernible.io` 301-redirects to `https://www.discernible.io` (HTTPS)
-- [x] Live-site cache rules in `.htaccess` (HTML / CSS·JS / assets); GitHub Pages ignores `.htaccess` — rules apply on Apache / DO only
+```http
+GET https://atelier.dihola.io:8787/v1/pieces/shelf-oak-chow
+```
 
-## Still to do (manual / later)
+Path this pointer represents: `~/homepage-discernible-io/TODO-shelf-oak-chow.md`
 
-### Crawl & Search Console
-- [ ] Add property in [Google Search Console](https://search.google.com/search-console)
-- [ ] Submit `https://www.discernible.io/sitemap.xml`
-- [ ] Monitor Coverage / Page indexing for soft-404s or duplicate URLs
-
-### Social & rich results
-- [ ] Re-scrape OG image after deploy: [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) and LinkedIn Post Inspector
-- [ ] Validate JSON-LD: [Rich Results Test](https://search.google.com/test/rich-results)
-
-### Off-site / content
-- [x] Point GitHub READMEs at these pages with descriptive anchors (`idclawserver-idc`, `openclaw-identyclaw-plugin` — 2026-10-22)
-- [ ] Point ClawHub listings, `api.identyclaw.com/docs`, and `lastcradle.io` at these pages with descriptive anchors
-- [ ] Keep publishing on [dev.to/discernible-io](https://dev.to/discernible-io) with links back to product pages
-
-### Operator-only (cannot automate from this repo)
-Search Console property, sitemap submit, coverage monitoring, OG re-scrape, and Rich Results Test remain manual after each meaningful deploy.
-
-
-## Standards conformance gaps (host audit 2026-10-27)
-
-Scored as **static marketing site** ([applicability matrix](https://github.com/discernible-io/docs/blob/main/docs/documentation-standard.md#applicability-matrix)).
-
-| Gap | Standard | Notes |
-| --- | --- | --- |
-| Funnel cookieless tension | [`funnel-standard.md`](https://github.com/discernible-io/docs/blob/main/docs/funnel-standard.md) | `public/script.js` parks `funnel_id` in `sessionStorage` — conflicts with URL/memory-only stitching until product decides URL-only or consent |
-| Floating Actions | cicd **PI 16** (where GH Actions used) | **Done 2026-10-27** — Pages deploy actions SHA-pinned |
-| Coding on touch | coding **PI 12** | Apply vocabulary + one-implementation rules when editing maintained scripts |
+Prior full backlog text remains in **git history** of this path and in the piece **Notes**.
