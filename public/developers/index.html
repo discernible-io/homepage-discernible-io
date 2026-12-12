@@ -165,7 +165,7 @@
  <h3 class="dev-tier-title">SDKs, peer APIs &amp; test harness</h3>
  <p class="dev-tier-desc">Build RODiT-authenticated APIs and gate deploys against live contracts. Authoritative API docs: <a href="https://api.identyclaw.com/docs" target="_blank" rel="noopener">api.identyclaw.com/docs</a>.</p>
  <ul class="dev-repo-list">
- <li><a href="https://github.com/discernible-io/rodit-sdk" target="_blank" rel="noopener"><strong>rodit-sdk</strong></a> — monorepo for <code>@rodit/rodit-auth-be</code> (Express login/JWT/webhooks), <code>@rodit/rodit-auth-fe</code> (browser/NEP-413), and <code>@rodit/verify-hola</code> · <a href="#sdk-security-audit">security audit, 15 Nov 2026</a></li>
+ <li><a href="https://github.com/discernible-io/rodit-sdk" target="_blank" rel="noopener"><strong>rodit-sdk</strong></a> — monorepo for <code>@rodit/rodit-auth-be</code> (Express login/JWT/webhooks), <code>@rodit/rodit-auth-fe</code> (browser/NEP-413), and <code>@rodit/verify-hola</code> · <a href="#sdk-security-audit">security audit, 15 Nov 2026</a> · <a href="#claims-evidence">claims → evidence</a></li>
  <li><a href="https://github.com/discernible-io/api-scaffold-federated-rodit-auth" target="_blank" rel="noopener"><strong>api-scaffold-federated-rodit-auth</strong></a> — federated peer API scaffold on <code>@rodit/rodit-auth-be</code> (Passport login → peer JWT; keep auth spine, replace sample CRUDA)</li>
  <li><a href="https://github.com/discernible-io/api-test-scaffold" target="_blank" rel="noopener"><strong>api-test-scaffold</strong></a> — client-side RODiT test harness: smoke on <code>main</code>, full home matrix on <code>development</code>, and SLC game API (<code>slc</code>)</li>
  </ul>
@@ -356,6 +356,93 @@
  <div class="dev-tier">
  <h3 class="dev-tier-title">What 10.0.4 changes for integrators</h3>
  <p class="dev-tier-desc">Upgrade <code>@rodit/rodit-auth-be</code> to <strong>10.0.4</strong> to pick up the glob matcher. Route protection is unchanged: <code>authenticate</code>, then <code>authorize</code>. <code>isOperationPermitted</code> remains the client pre-check used by <code>request()</code>. Webhook tests still use <code>NODE_ENV=test</code>.</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <section id="claims-evidence" class="features developers-section">
+ <div class="section-inner">
+ <h2 class="section-title">Claims → evidence</h2>
+ <p class="section-lead">Each product claim maps to a verifiable artifact. Start with the judge walkthrough: <a href="https://github.com/discernible-io/rodit-sdk#try-it--nft-login-native--federated" target="_blank" rel="noopener">Try it (NFT login, native &amp; federated)</a> — Steps 0–3, including the transfer money test. Supporting docs: <a href="https://github.com/discernible-io/rodit-sdk/blob/main/docs/TRANSFER-TEST-REPORT.md" target="_blank" rel="noopener">TRANSFER-TEST-REPORT</a>, <a href="https://github.com/discernible-io/rodit-sdk/blob/main/docs/ONCHAIN.md" target="_blank" rel="noopener">ONCHAIN</a>, <a href="https://github.com/discernible-io/rodit-sdk/blob/main/docs/LIVE-AGENT.md" target="_blank" rel="noopener">LIVE-AGENT</a> (<a href="https://web.telegram.org/k/#@identyclawconcierge_bot" data-telegram-concierge target="_blank" rel="noopener">Telegram bot</a>).</p>
+
+ <div class="dev-tiers">
+ <div class="dev-tier">
+ <div class="dev-table-wrap">
+ <table class="dev-table">
+ <thead>
+ <tr>
+ <th scope="col">#</th>
+ <th scope="col">Claim</th>
+ <th scope="col">Evidence</th>
+ <th scope="col">Verify</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>1</td>
+ <td>NEAR NFTs that do something — login to APIs</td>
+ <td>Track <code>nfts</code>; <a href="https://github.com/discernible-io/rodit-sdk/blob/main/docs/TRACK-NFTS.md" target="_blank" rel="noopener">TRACK-NFTS.md</a> vs official <code>tracks/10-nfts.md</code></td>
+ <td>Side-by-side track brief</td>
+ </tr>
+ <tr>
+ <td>2</td>
+ <td>Ownership checked on-chain at login — not a copied key</td>
+ <td>Server loads <code>rodit_token</code>, checks signature against current on-chain owner, then mints JWT</td>
+ <td><a href="https://github.com/discernible-io/rodit-sdk/blob/main/docs/ONCHAIN.md" target="_blank" rel="noopener">ONCHAIN.md</a> explorer hashes; <code>mintcontract-idc</code> @ <code>genaaaa-identyclaw-com.near</code></td>
+ </tr>
+ <tr>
+ <td>3</td>
+ <td>Transfer the NFT and login rights follow the new owner</td>
+ <td>C4 transfer test: old owner rejected; new owner gets JWT + 200 on <code>/api/me/identity</code></td>
+ <td>Try-it Step 3; <a href="https://github.com/discernible-io/rodit-sdk/blob/main/docs/TRANSFER-TEST-REPORT.md" target="_blank" rel="noopener">TRANSFER-TEST-REPORT.md</a></td>
+ </tr>
+ <tr>
+ <td>4</td>
+ <td>Only in-window work is judged; earlier code is baseline (Q-003)</td>
+ <td>Window 2026-10-19 → 2026-11-14 23:59 UTC; <code>pre-hackathon</code> @ <code>6105026</code>; <code>hackathon-submission</code> at tip</td>
+ <td><a href="https://github.com/discernible-io/rodit-sdk/compare/pre-hackathon...hackathon-submission" target="_blank" rel="noopener">compare/pre-hackathon...hackathon-submission</a></td>
+ </tr>
+ <tr>
+ <td>5</td>
+ <td>rodit-sdk passed a security review; one defect fixed</td>
+ <td>CodeCome audit (15 Nov 2026); CC-0004 glob fix in <code>@rodit/rodit-auth-be</code> 10.0.4; three findings by design</td>
+ <td><a href="#sdk-security-audit">#sdk-security-audit</a> + npm versions</td>
+ </tr>
+ <tr>
+ <td>6</td>
+ <td>It runs / does what the README says</td>
+ <td>Runnable <code>examples/</code>; <code>api-test-scaffold</code> authenticationComprehensive suite; Try-it Steps 0–2</td>
+ <td>Clone &amp; run — README is an executable checklist</td>
+ </tr>
+ <tr>
+ <td>7</td>
+ <td>Production system, not a prototype</td>
+ <td>Live <code>api</code> / <code>purchase</code> / <code>verify.identyclaw.com</code>; production CI; interactive Telegram bot</td>
+ <td>Hit the three domains + <a href="https://github.com/discernible-io/rodit-sdk/blob/main/docs/LIVE-AGENT.md" target="_blank" rel="noopener">LIVE-AGENT.md</a></td>
+ </tr>
+ <tr>
+ <td>8</td>
+ <td>No HMAC-pairwise webhook scaling trap</td>
+ <td>Webhook proofs signed at origin (<code>/hooks/wake</code>, <code>/hooks/agent</code>); Passport math vs pairwise secrets</td>
+ <td>Architecture diagram above; openclaw/hermes webhook plugins in-repo</td>
+ </tr>
+ <tr>
+ <td>9</td>
+ <td>Submission repo is this repo only</td>
+ <td>README “Submission repo” row; scaffolds, contract, and plugins are linked code — not separate entries</td>
+ <td>Single <code>projectUrl</code>; no double-submission</td>
+ </tr>
+ <tr>
+ <td>10</td>
+ <td>Sustainable / original</td>
+ <td>Existing product since May 2026; Passport contract on NEAR since 2024; published audit; live agent</td>
+ <td>Same evidence as rows 5–7; dates in npm history</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ <p class="dev-tier-desc">Judging criteria map: technical implementation → 6; ownership design → 2–3; impact → 7–8; originality / sustainability → 10. Provenance (Q-001–Q-005) is the tagged diff in row 4.</p>
  </div>
  </div>
  </div>
